@@ -15,4 +15,6 @@ for (const url of data.posts) {
 const out = process.env.MAKEFUN_OUTPUT_DIR || join(here, "out");
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, "POSTS.json"), raw);
-console.log(`validated and wrote ${data.posts.length} post(s) to ${join(out, "POSTS.json")}`);
+const handles = new Set(data.posts.map((u: string) => u.split("/")[3].toLowerCase()));
+if (handles.size !== 1) throw new Error("posts must share one X account");
+console.log(`validated ${data.posts.length} post(s) from @${[...handles][0]}, wrote ${join(out, "POSTS.json")}`);
